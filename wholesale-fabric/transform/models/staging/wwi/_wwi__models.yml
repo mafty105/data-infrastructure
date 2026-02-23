@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_wwi__orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_wwi__order_lines
+    columns:
+      - name: order_line_id
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        tests:
+          - not_null
+
+  - name: stg_wwi__customers
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_wwi__invoices
+    columns:
+      - name: invoice_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_wwi__stock_items
+    columns:
+      - name: stock_item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_wwi__suppliers
+    columns:
+      - name: supplier_id
+        tests:
+          - unique
+          - not_null

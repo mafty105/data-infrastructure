@@ -1,0 +1,11 @@
+# ~/.dbt/profiles.yml にコピーして使用してください
+data_infrastructure:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: your-gcp-project-id  # ← 自分のGCPプロジェクトIDに変更
+      dataset: dbt_dev
+      location: US
+      threads: 4

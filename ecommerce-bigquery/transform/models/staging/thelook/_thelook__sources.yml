@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: thelook
+    database: bigquery-public-data
+    schema: thelook_ecommerce
+    tables:
+      - name: orders
+        identifier: orders
+      - name: order_items
+        identifier: order_items
+      - name: users
+        identifier: users
+      - name: products
+        identifier: products

@@ -1,0 +1,47 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+PROJECT = "ecommerce-bigquery"
+
+[tasks.setup]
+description = "Install dependencies"
+run = "uv sync"
+
+[tasks.deps]
+description = "Install dbt packages"
+run = "cd {{env.PROJECT}}/transform && dbt deps"
+
+[tasks.run]
+description = "Run dbt models"
+run = "cd {{env.PROJECT}}/transform && dbt run"
+
+[tasks.test]
+description = "Run dbt tests"
+run = "cd {{env.PROJECT}}/transform && dbt test"
+
+[tasks.build]
+description = "Build and test dbt models"
+run = "cd {{env.PROJECT}}/transform && dbt build"
+
+[tasks.debug]
+description = "Check dbt connection"
+run = "cd {{env.PROJECT}}/transform && dbt debug"
+
+[tasks.docs]
+description = "Generate and serve dbt docs"
+run = "cd {{env.PROJECT}}/transform && dbt docs generate && dbt docs serve"
+
+[tasks.clean]
+description = "Clean dbt artifacts"
+run = "rm -rf {{env.PROJECT}}/transform/target {{env.PROJECT}}/transform/dbt_packages {{env.PROJECT}}/transform/logs"
+
+[tasks.extract]
+description = "Extract from Azure SQL DB (wholesale-fabric)"
+run = "uv run python -m wholesale-fabric.collect.main --extract-only"
+
+[tasks.load]
+description = "Run full EL pipeline (wholesale-fabric)"
+run = "uv run python -m wholesale-fabric.collect.main"

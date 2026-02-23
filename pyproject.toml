@@ -1,0 +1,19 @@
+[project]
+name = "data-infrastructure"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "dbt-bigquery>=1.9,<2.0",
+    "dbt-fabric>=1.8,<2.0",
+    "pyodbc>=5.1",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "azure-identity>=1.17",
+    "azure-storage-file-datalake>=12.17",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "sqlfluff>=3.0",
+    "sqlfluff-templater-dbt>=3.0",
+]

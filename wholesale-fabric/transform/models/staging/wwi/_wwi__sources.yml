@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: wwi_sales
+    schema: Sales
+    tables:
+      - name: Orders
+      - name: OrderLines
+      - name: Customers
+      - name: Invoices
+      - name: InvoiceLines
+
+  - name: wwi_purchasing
+    schema: Purchasing
+    tables:
+      - name: Suppliers
+      - name: PurchaseOrders
+      - name: PurchaseOrderLines
+
+  - name: wwi_warehouse
+    schema: Warehouse
+    tables:
+      - name: StockItems
+
+  - name: wwi_application
+    schema: Application
+    tables:
+      - name: People
